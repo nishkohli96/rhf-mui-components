@@ -132,21 +132,22 @@ const RHFTextAreaInner = forwardRef(function RHFTextArea<T extends FieldValues>(
     registerOptions,
     customOnChange,
     onValueChange,
+    rows,
     maxChars,
     showCharLimit,
     renderCharLimit,
     onBlur: muiOnBlur,
     disabled: muiDisabled,
+    autoComplete,
+    required,
     label,
     showLabelAboveFormField,
     formLabelProps,
     hideLabel,
-    required,
     renderError,
     hideErrorMessage,
     helperText,
     formHelperTextProps,
-    autoComplete,
     slotProps: muiSlotProps,
     customIds,
     ...otherTextAreaProps
@@ -196,6 +197,7 @@ const RHFTextAreaInner = forwardRef(function RHFTextArea<T extends FieldValues>(
           <MUITextArea
             {...otherTextAreaProps}
             fieldName={rhfFieldName}
+            autoComplete={autoComplete}
             inputRef={mergeRefs(rhfRef, ref)}
             value={rhfValue}
             onValueChange={({ newValue, event }) => {
@@ -206,6 +208,7 @@ const RHFTextAreaInner = forwardRef(function RHFTextArea<T extends FieldValues>(
               rhfOnChange(newValue);
               onValueChange?.({ newValue, event });
             }}
+            rows={rows}
             maxChars={maxChars}
             showCharLimit={showCharLimit}
             renderCharLimit={renderCharLimit}
@@ -214,6 +217,7 @@ const RHFTextAreaInner = forwardRef(function RHFTextArea<T extends FieldValues>(
               muiOnBlur?.(blurEvent);
             }}
             disabled={isDisabled}
+            required={isFieldRequired}
             label={label}
             showLabelAboveFormField={isLabelAboveFormField}
             formLabelProps={{
@@ -221,7 +225,6 @@ const RHFTextAreaInner = forwardRef(function RHFTextArea<T extends FieldValues>(
               sx: mergeSx(defaultFormLabelSx, formLabelSx)
             }}
             hideLabel={hideLabel}
-            required={isFieldRequired}
             errorMessage={fieldStateError?.message?.toString()}
             renderError={() => fieldStateError
               ? renderError?.(fieldStateError)
@@ -232,7 +235,6 @@ const RHFTextAreaInner = forwardRef(function RHFTextArea<T extends FieldValues>(
               ...otherFormHelperTextProps,
               sx: mergeSx(defaultFormHelperTextSx, formHelperTextSx)
             }}
-            autoComplete={autoComplete}
             slotProps={muiSlotProps}
             customIds={customIds}
           />
