@@ -6,7 +6,6 @@ import {
   type ReactNode,
   type JSX,
   type ChangeEvent,
-  type FocusEvent,
   type Ref
 } from 'react';
 import {
@@ -18,10 +17,7 @@ import {
   type RegisterOptions
 } from 'react-hook-form';
 import MUINumberStepper, { type MUINumberStepperProps } from '@nish1896/mui-components/mui/number-stepper';
-import {
-  type TextFieldProps,
-  type CustomOnChangeProps
-} from '@/common';
+import { type CustomOnChangeProps } from '@/common';
 import { RHFMuiConfigContext } from '@/config/ConfigProvider';
 import {
   keepLabelAboveFormField,
@@ -33,21 +29,6 @@ import {
 type OnValueChangeProps = {
   newValue: number | null;
   event: ChangeEvent<HTMLInputElement>;
-};
-
-type TextFieldInputProps = Omit<
-  TextFieldProps,
-  | 'type'
-  | 'variant'
-  | 'multiline'
-  | 'rows'
-  | 'minRows'
-  | 'maxRows'
-  | 'onChange'
-  | 'onBlur'
-> & {
-  /** Always an `<input>`; multiline / textarea are not supported. */
-  onBlur?: (event: FocusEvent<HTMLInputElement>) => void;
 };
 
 export type RHFNumberStepperProps<T extends FieldValues> = {
@@ -88,91 +69,13 @@ export type RHFNumberStepperProps<T extends FieldValues> = {
    */
   onValueChange?: ({ newValue, event }: OnValueChangeProps) => void;
   /**
-   * Lower bound. Stepping stops at it, and an out-of-range value is clamped on blur.
-   */
-  min?: MUINumberStepperProps['min'];
-  /**
-   * Upper bound. Stepping stops at it, and an out-of-range value is clamped on blur.
-   */
-  max?: MUINumberStepperProps['max'];
-  /**
-   * When true, only whole numbers are accepted.
-   */
-  onlyIntegers?: MUINumberStepperProps['onlyIntegers'];
-  /**
-   * When true, negative numbers are not accepted.
-   */
-  nonNegative?: MUINumberStepperProps['nonNegative'];
-  /**
-   * Maximum number of digits allowed after the decimal point.
-   */
-  maxDecimalPlaces?: MUINumberStepperProps['maxDecimalPlaces'];
-  /**
-   * The amount to increase/decrease the value by with the stepper buttons and arrow keys.
-   * @default 1
-   */
-  stepAmount?: MUINumberStepperProps['stepAmount'];
-  /**
-   * Formats the number for display while the field is not focused.
-   */
-  renderValue?: MUINumberStepperProps['renderValue'];
-  /**
-   * Custom icon for the decrement (`-`) button.
-   */
-  decrementIcon?: MUINumberStepperProps['decrementIcon'];
-  /**
-   * Custom icon for the increment (`+`) button.
-   */
-  incrementIcon?: MUINumberStepperProps['incrementIcon'];
-  /**
-   * Swaps the icons and behavior of the two buttons: the left button increments
-   * and the right button decrements.
-   */
-  swapButtons?: MUINumberStepperProps['swapButtons'];
-  /**
-   * Props forwarded to both the decrement and increment `IconButton`s.
-   */
-  iconButtonProps?: MUINumberStepperProps['iconButtonProps'];
-  /**
-   * Content rendered under the value, e.g. a unit label.
-   */
-  caption?: MUINumberStepperProps['caption'];
-  /**
-   * Props forwarded to the `Box` wrapping `caption`.
-   */
-  captionProps?: MUINumberStepperProps['captionProps'];
-  /**
-   * When `true`, renders the label above the component instead of within the field layout.
-   */
-  showLabelAboveFormField?: MUINumberStepperProps['showLabelAboveFormField'];
-  /**
-   * Props forwarded to the internal `FormLabel`. The `id` is managed by the component.
-   */
-  formLabelProps?: MUINumberStepperProps['formLabelProps'];
-  /**
-   * When true, hides the rendered field label while preserving accessible labeling where possible.
-   */
-  hideLabel?: MUINumberStepperProps['hideLabel'];
-  /**
    * Custom renderer for the React Hook Form field error.
    * Receives the current field error and must return renderable content, such as `error.message` or a custom element.
    *
    * @param error - React Hook Form field error for this field.
    */
   renderError?: (error: FieldError) => ReactNode;
-  /**
-   * If true, hides the error message text while keeping the field in an error state.
-   */
-  hideErrorMessage?: MUINumberStepperProps['hideErrorMessage'];
-  /**
-   * Props forwarded to the internal `FormHelperText`. The `id` is managed by the component.
-   */
-  formHelperTextProps?: MUINumberStepperProps['formHelperTextProps'];
-  /**
-   * Custom ids for generated field, label, helper text, and error elements.
-   */
-  customIds?: MUINumberStepperProps['customIds'];
-} & TextFieldInputProps;
+} & Omit<MUINumberStepperProps, 'fieldName' | 'value' | 'onValueChange'>;
 
 const RHFNumberStepperInner = forwardRef(function RHFNumberStepper<T extends FieldValues>({
   fieldName,
@@ -182,31 +85,11 @@ const RHFNumberStepperInner = forwardRef(function RHFNumberStepper<T extends Fie
   onValueChange,
   onBlur: muiOnBlur,
   disabled: muiDisabled,
-  min,
-  max,
-  onlyIntegers,
-  nonNegative,
-  maxDecimalPlaces,
-  stepAmount,
-  renderValue,
-  decrementIcon,
-  incrementIcon,
-  swapButtons,
-  iconButtonProps,
-  caption,
-  captionProps,
-  label,
   showLabelAboveFormField,
   formLabelProps,
-  hideLabel,
   required,
   renderError,
-  hideErrorMessage,
-  helperText,
   formHelperTextProps,
-  autoComplete,
-  slotProps: muiSlotProps,
-  customIds,
   ...otherNumberStepperProps
 }: RHFNumberStepperProps<T>, ref: Ref<HTMLInputElement>) {
   const {
@@ -267,40 +150,20 @@ const RHFNumberStepperInner = forwardRef(function RHFNumberStepper<T extends Fie
               muiOnBlur?.(blurEvent);
             }}
             disabled={isDisabled}
-            min={min}
-            max={max}
-            onlyIntegers={onlyIntegers}
-            nonNegative={nonNegative}
-            maxDecimalPlaces={maxDecimalPlaces}
-            stepAmount={stepAmount}
-            renderValue={renderValue}
-            decrementIcon={decrementIcon}
-            incrementIcon={incrementIcon}
-            swapButtons={swapButtons}
-            iconButtonProps={iconButtonProps}
-            caption={caption}
-            captionProps={captionProps}
-            label={label}
+            required={isFieldRequired}
             showLabelAboveFormField={isLabelAboveFormField}
             formLabelProps={{
               ...otherFormLabelProps,
               sx: mergeSx(defaultFormLabelSx, formLabelSx)
             }}
-            hideLabel={hideLabel}
-            required={isFieldRequired}
             errorMessage={fieldStateError?.message?.toString()}
             renderError={() => fieldStateError
               ? renderError?.(fieldStateError)
               : undefined}
-            hideErrorMessage={hideErrorMessage}
-            helperText={helperText}
             formHelperTextProps={{
               ...otherFormHelperTextProps,
               sx: mergeSx(defaultFormHelperTextSx, formHelperTextSx)
             }}
-            autoComplete={autoComplete}
-            slotProps={muiSlotProps}
-            customIds={customIds}
           />
         );
       }}
