@@ -263,8 +263,7 @@ const RHFMultiAutocompleteObjectInner = forwardRef(function RHFMultiAutocomplete
   limitTags,
   getLimitTagsText,
   ...otherMultiAutocompleteObjectProps
-}: RHFMultiAutocompleteObjectProps<T, Option, LabelKey, ValueKey, DisableClearable>,
-ref: Ref<HTMLInputElement>): JSX.Element {
+}: RHFMultiAutocompleteObjectProps<T, Option, LabelKey, ValueKey, DisableClearable>, ref: Ref<HTMLInputElement>): JSX.Element {
   const {
     allLabelsAboveFields,
     defaultFormLabelSx,

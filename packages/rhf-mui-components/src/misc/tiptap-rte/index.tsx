@@ -160,6 +160,16 @@ const RHFTipTapRte = <T extends FieldValues>({
   customOnChange,
   onValueChange,
   editorOptions,
+  editorExtensions,
+  containerProps,
+  contentContainerProps,
+  renderToolbar,
+  placeholder,
+  label,
+  hideLabel,
+  hideErrorMessage,
+  helperText,
+  customIds,
   disabled: muiDisabled,
   showLabelAboveFormField,
   formLabelProps,
@@ -219,6 +229,9 @@ const RHFTipTapRte = <T extends FieldValues>({
               rhfOnChange(newValue);
               onValueChange?.({ newValue, editor });
             }}
+            disabled={isDisabled}
+            required={isFieldRequired}
+            placeholder={placeholder}
             editorOptions={{
               ...editorOptions,
               onBlur: blurProps => {
@@ -226,21 +239,28 @@ const RHFTipTapRte = <T extends FieldValues>({
                 editorOptions?.onBlur?.(blurProps);
               }
             }}
-            disabled={isDisabled}
+            editorExtensions={editorExtensions}
+            containerProps={containerProps}
+            contentContainerProps={contentContainerProps}
+            renderToolbar={renderToolbar}
+            label={label}
             showLabelAboveFormField={isLabelAboveControl}
             formLabelProps={{
               ...otherFormLabelProps,
               sx: mergeSx(defaultFormLabelSx, formLabelSx)
             }}
-            required={isFieldRequired}
+            hideLabel={hideLabel}
             errorMessage={fieldStateError?.message?.toString()}
             renderError={() => fieldStateError
               ? renderError?.(fieldStateError)
               : undefined}
+            hideErrorMessage={hideErrorMessage}
+            helperText={helperText}
             formHelperTextProps={{
               ...otherFormHelperTextProps,
               sx: mergeSx(defaultFormHelperTextSx, formHelperTextSx)
             }}
+            customIds={customIds}
           />
         );
       }}

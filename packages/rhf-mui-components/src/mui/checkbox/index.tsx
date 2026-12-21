@@ -3,7 +3,6 @@
 import {
   useContext,
   forwardRef,
-  Fragment,
   type JSX,
   type Ref,
   type ReactNode,
@@ -165,7 +164,7 @@ const RHFCheckboxInner = forwardRef(function RHFCheckbox<T extends FieldValues>(
         const isDisabled = muiDisabled || rhfDisabled;
 
         return (
-          <Fragment>
+          <>
             <MUICheckbox
               {...otherCheckboxProps}
               fieldName={rhfFieldName}
@@ -210,7 +209,7 @@ const RHFCheckboxInner = forwardRef(function RHFCheckbox<T extends FieldValues>(
               }}
               customIds={customIds}
             />
-          </Fragment>
+          </>
         );
       }}
     />

@@ -269,8 +269,7 @@ const RHFCountrySelectInner = forwardRef(function RHFCountrySelect<
   getLimitTagsText,
   getOptionKey,
   ...otherCountrySelectProps
-}: RHFCountrySelectProps<T, Multiple, DisableClearable>,
-ref: Ref<HTMLInputElement>) {
+}: RHFCountrySelectProps<T, Multiple, DisableClearable>, ref: Ref<HTMLInputElement>) {
   const {
     allLabelsAboveFields,
     defaultFormLabelSx,

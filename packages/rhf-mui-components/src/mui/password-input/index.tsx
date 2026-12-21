@@ -177,8 +177,7 @@ const RHFPasswordInputInner = forwardRef(function RHFPasswordInput<
   autoComplete,
   customIds,
   ...otherPasswordInputProps
-}: RHFPasswordInputProps<T>,
-ref: Ref<HTMLInputElement>) {
+}: RHFPasswordInputProps<T>, ref: Ref<HTMLInputElement>) {
   const {
     allLabelsAboveFields,
     defaultFormLabelSx,

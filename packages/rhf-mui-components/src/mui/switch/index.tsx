@@ -3,7 +3,6 @@
 import {
   useContext,
   forwardRef,
-  Fragment,
   type JSX,
   type Ref,
   type ReactNode,
@@ -163,7 +162,7 @@ const RHFSwitchInner = forwardRef(function RHFSwitch<T extends FieldValues>(
         const isDisabled = muiDisabled || rhfDisabled;
 
         return (
-          <Fragment>
+          <>
             <MUISwitch
               {...otherSwitchProps}
               fieldName={rhfFieldName}
@@ -208,7 +207,7 @@ const RHFSwitchInner = forwardRef(function RHFSwitch<T extends FieldValues>(
               }}
               customIds={customIds}
             />
-          </Fragment>
+          </>
         );
       }}
     />

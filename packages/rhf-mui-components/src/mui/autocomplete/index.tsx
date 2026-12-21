@@ -302,8 +302,7 @@ const RHFAutocompleteInner = forwardRef(function RHFAutocomplete<
   Multiple,
   DisableClearable,
   FreeSolo
->,
-ref: Ref<HTMLInputElement>) {
+>, ref: Ref<HTMLInputElement>) {
   const {
     allLabelsAboveFields,
     defaultFormLabelSx,

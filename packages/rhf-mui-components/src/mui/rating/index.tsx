@@ -143,8 +143,7 @@ const RHFRatingInner = forwardRef(function RHFRating<T extends FieldValues>({
   formHelperTextProps,
   customIds,
   ...otherRatingProps
-}: RHFRatingProps<T>,
-ref: Ref<HTMLSpanElement>) {
+}: RHFRatingProps<T>, ref: Ref<HTMLSpanElement>) {
   const {
     allLabelsAboveFields,
     defaultFormLabelSx,

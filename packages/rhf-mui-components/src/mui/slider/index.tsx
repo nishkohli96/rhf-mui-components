@@ -1,7 +1,6 @@
 'use client';
 
 import {
-  Fragment,
   useContext,
   forwardRef,
   type ReactNode,
@@ -166,8 +165,7 @@ const RHFSliderInner = forwardRef(function RHFSlider<
   onBlur: muiOnBlur,
   customIds,
   ...otherSliderProps
-}: RHFSliderProps<T, TName, Value>,
-ref: Ref<HTMLSpanElement>) {
+}: RHFSliderProps<T, TName, Value>, ref: Ref<HTMLSpanElement>) {
   const {
     allLabelsAboveFields,
     defaultFormLabelSx,
@@ -208,7 +206,7 @@ ref: Ref<HTMLSpanElement>) {
         const isDisabled = muiDisabled || rhfDisabled;
 
         return (
-          <Fragment>
+          <>
             <MUISlider<Value>
               {...otherSliderProps}
               fieldName={rhfFieldName}
@@ -252,7 +250,7 @@ ref: Ref<HTMLSpanElement>) {
               }}
               customIds={customIds}
             />
-          </Fragment>
+          </>
         );
       }}
     />

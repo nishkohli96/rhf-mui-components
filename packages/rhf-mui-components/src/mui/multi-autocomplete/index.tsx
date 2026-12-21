@@ -278,8 +278,7 @@ const RHFMultiAutocompleteInner = forwardRef(function RHFMultiAutocomplete<
   getLimitTagsText,
   autoSelect,
   ...otherMultiAutoCompleteProps
-}: RHFMultiAutocompleteProps<T, Option, LabelKey, ValueKey, DisableClearable, FreeSolo>,
-ref: Ref<HTMLInputElement>) {
+}: RHFMultiAutocompleteProps<T, Option, LabelKey, ValueKey, DisableClearable, FreeSolo>, ref: Ref<HTMLInputElement>) {
   const {
     allLabelsAboveFields,
     defaultFormLabelSx,
