@@ -17,7 +17,7 @@
   <b>A suite of 25+ production-ready <a href="https://mui.com/">Material UI</a> components for <a href="https://react-hook-form.com/">react-hook-form</a> — fully typed, tree-shakable, and built to cut form boilerplate down to a handful of props.</b>
 </p>
 
-> ⚡ **Powered by [Mui-Components](https://mui-components-docs.vercel.app)**
+> ⚡ **Powered by [Mui-Components](https://mui-components.nishkohli.in)**
 >
 > Every component delegates its rendering and core logic to **[@nish1896/mui-components](https://www.npmjs.com/package/@nish1896/mui-components)** - born from this project, now used internally as its rendering engine.
 >
@@ -43,7 +43,7 @@ Full setup instructions, API references, and examples for every component:
 ### 🎮 Interactive Demos
 Try out the form components live, no install required:
 
-👉 [Live Demo Examples](https://rhf-mui-components-examples.vercel.app/)
+👉 [Live Demo Examples](https://rhf-mui-components-examples.nishkohli.in/)
 
 ## 🧩 Components List
 

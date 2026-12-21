@@ -316,9 +316,9 @@ const RHFNumberStepperInner = forwardRef(function RHFNumberStepper<T extends Fie
  * (`onlyIntegers`, `nonNegative`, `maxDecimalPlaces`, `min`, `max`,
  * `stepAmount`). The stored value is a `number`, or `null` when empty.
  *
- * Docs: [RHFNumberStepper](https://rhf-mui-components.vercel.app/components/mui/RHFNumberStepper)
+ * Docs: [RHFNumberStepper](https://rhf-mui-components.nishkohli.in/components/mui/RHFNumberStepper)
  *
- * API: [RHFNumberStepperProps](https://rhf-mui-components.vercel.app/components/mui/RHFNumberStepper#api)
+ * API: [RHFNumberStepperProps](https://rhf-mui-components.nishkohli.in/components/mui/RHFNumberStepper#api)
  */
 const RHFNumberStepper = RHFNumberStepperInner as <T extends FieldValues>(
   props: RHFNumberStepperProps<T> & { ref?: Ref<HTMLInputElement> }

@@ -3,7 +3,7 @@ import { type MuiVersion } from '@/types';
 const githubUserName = 'nishkohli96';
 export const packageName = 'rhf-mui-components';
 
-export const personalWebsite = 'https://nishkohli96.vercel.app';
+export const personalWebsite = 'https://nishkohli.in';
 export const githubProfile = `https://github.com/${githubUserName}`;
 
 const pkgRepoLink = `${githubProfile}/${packageName}/blob/main/`;

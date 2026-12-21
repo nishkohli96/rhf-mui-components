@@ -149,9 +149,9 @@ export type RHFTipTapRteProps<T extends FieldValues> = {
  * formatting (bold, headings, lists, links, alignment) and ships only the
  * extensions you enable.
  *
- * Docs: [RHFTipTapRte](https://rhf-mui-components.vercel.app/components/misc/RHFTipTapRte)
+ * Docs: [RHFTipTapRte](https://rhf-mui-components.nishkohli.in/components/misc/RHFTipTapRte)
  *
- * API: [RHFTipTapRteProps](https://rhf-mui-components.vercel.app/components/misc/RHFTipTapRte#api)
+ * API: [RHFTipTapRteProps](https://rhf-mui-components.nishkohli.in/components/misc/RHFTipTapRte#api)
  */
 const RHFTipTapRte = <T extends FieldValues>({
   fieldName,

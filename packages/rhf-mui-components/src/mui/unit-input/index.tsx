@@ -353,9 +353,9 @@ const RHFUnitInputInner = forwardRef(function RHFUnitInput<
  * The field stores a single object, `{ unit, value }`, where `value` is a
  * `number` or `null`. The number follows the same rules as `RHFNumberInput`.
  *
- * Docs: [RHFUnitInput](https://rhf-mui-components.vercel.app/components/mui/RHFUnitInput)
+ * Docs: [RHFUnitInput](https://rhf-mui-components.nishkohli.in/components/mui/RHFUnitInput)
  *
- * API: [RHFUnitInputProps](https://rhf-mui-components.vercel.app/components/mui/RHFUnitInput#api)
+ * API: [RHFUnitInputProps](https://rhf-mui-components.nishkohli.in/components/mui/RHFUnitInput#api)
  */
 const RHFUnitInput = RHFUnitInputInner as <
   T extends FieldValues,

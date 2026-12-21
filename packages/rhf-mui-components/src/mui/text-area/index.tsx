@@ -249,9 +249,9 @@ const RHFTextAreaInner = forwardRef(function RHFTextArea<T extends FieldValues>(
  * Auto-grows with its content unless `rows` is set, and can limit and count
  * characters with `maxChars`, `showCharLimit` and `renderCharLimit`.
  *
- * Docs: [RHFTextArea](https://rhf-mui-components.vercel.app/components/mui/RHFTextArea)
+ * Docs: [RHFTextArea](https://rhf-mui-components.nishkohli.in/components/mui/RHFTextArea)
  *
- * API: [RHFTextAreaProps](https://rhf-mui-components.vercel.app/components/mui/RHFTextArea#api)
+ * API: [RHFTextAreaProps](https://rhf-mui-components.nishkohli.in/components/mui/RHFTextArea#api)
  */
 const RHFTextArea = RHFTextAreaInner as <T extends FieldValues>(
   props: RHFTextAreaProps<T> & { ref?: Ref<HTMLTextAreaElement> }
